@@ -378,7 +378,7 @@ The project has been developed and tested using Python 3.10.6.
 ### 9.1 Clone the Repository
 
 ```powershell
-git clone https://github.com/PiotrIT2015/secure-rag.git
+git clone https://github.com/PiotrIT2015/WW-P-Security-AI-Agent.git
 ```
 
 Enter the project directory:
