@@ -10,7 +10,12 @@
 ```
 streamlit run .\ui\streamlit_app.py
 ```
+Skills
 
+```
+python -m examples.test_skill_loader
+python -m examples.test_skill_registry
+```
 
 ## General info
 
