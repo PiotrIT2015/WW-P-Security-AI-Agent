@@ -21,6 +21,14 @@ import os
 import threading
 from typing import Any
 
+from skills import (
+    SkillManager,
+    SkillLoader,
+    SkillRegistry,
+)
+
+from skills import SkillSelector
+
 from app import create_development_application
 
 from agent.core import AgentCore
@@ -379,6 +387,50 @@ def build_runtime() -> AgentRuntime:
     # ---------------------------------------------------------
 
     context_manager = ContextManager()
+    
+    # ---------------------------------------------------------
+    # Initialize Agent Skills
+    # ---------------------------------------------------------
+
+    skill_manager = SkillManager()
+
+    skill_loader = SkillLoader(
+        manager=skill_manager,
+    )
+
+    skill_registry = SkillRegistry(
+        loader=skill_loader,
+    )
+
+    registered_skills = skill_registry.load_all()
+    
+    # ---------------------------------------------------------
+    # Initialize automatic Skill selection
+    # ---------------------------------------------------------
+
+    skill_selector = SkillSelector(
+        registry=skill_registry,
+        min_score=0.20,
+        min_margin=0.08,
+    )
+
+    auto_select_skills = (
+        os.getenv(
+            "AGENT_AUTO_SELECT_SKILLS",
+            "false",
+        ).strip().lower() in {"1", "true", "yes", "on"}
+    )
+
+    logger.info(
+        "Automatic Skill selection: %s",
+        auto_select_skills,
+    )
+
+    logger.info(
+        "Agent Skills initialized. Registered=%d, Skills=%s",
+        skill_registry.count(),
+        skill_registry.list_skills(),
+    )
 
     # ---------------------------------------------------------
     # 7. Initialize AgentCore
@@ -397,6 +449,9 @@ def build_runtime() -> AgentRuntime:
         context_manager=context_manager,
         rag_adapter=rag_adapter,
         rag_context_builder=rag_context_builder,
+        skill_registry=skill_registry,
+        skill_selector=skill_selector,
+        auto_select_skills=auto_select_skills,
     )
 
     logger.info(
