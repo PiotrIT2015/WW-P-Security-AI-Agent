@@ -8,8 +8,7 @@
 ## Running
 
 ```
-python app.py
-Secure RAG > Jak działa monitoring bezpieczeństwa?
+streamlit run .\ui\streamlit_app.py
 ```
 
 
@@ -373,4 +372,7 @@ change during development.
 * ollama
 * qwen2
 
+![image alt](https://github.com/PiotrIT2015/WW-P-Security-AI-Agent/blob/master/screenshot-1.jpg?raw=true)
+
+![image alt](https://github.com/PiotrIT2015/WW-P-Security-AI-Agent/blob/master/screenshot-2.jpg?raw=true)
 
