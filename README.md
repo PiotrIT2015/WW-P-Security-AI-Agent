@@ -497,10 +497,10 @@ The runtime can also report the availability of its main components.
 
 ### 10.3 Application Entry Point
 
-The project also contains `app.py`, which provides the Secure RAG application functionality, including authentication and retrieval-related components.
+The project also contains `streamlit_app.py`, which provides the Secure RAG application functionality, including authentication and retrieval-related components.
 
 ```powershell
-python app.py
+streamlit run .\ui\streamlit_app.py
 ```
 
 This command should only be used as a standalone launch command if the current version of `app.py` defines an executable entry point.
