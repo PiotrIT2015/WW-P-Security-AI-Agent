@@ -27,6 +27,8 @@ from skills import (
     SkillRegistry,
 )
 
+from tools.windows import ReadWindowsEventLogsTool
+
 from skills import SkillSelector
 
 from app import create_development_application
@@ -266,22 +268,21 @@ class AgentRuntime:
             result["retrieval_error"] = str(exc)
 
         # Tool Registry
+        # Tool Registry
         try:
-            registry = self.tool_registry
+            result["tool_registry"]["tools_count"] = (
+            self.tool_registry.count
+            )
 
-            tools = getattr(registry, "tools", None)
-
-            if isinstance(tools, dict):
-                tools_count = len(tools)
-            elif tools is not None:
-                tools_count = len(tools)
-            else:
-                tools_count = 0
-
-            result["tool_registry"]["tools_count"] = tools_count
+            result["tool_registry"]["registered_tools"] = (
+            self.tool_registry.list_names()
+            )
 
         except Exception as exc:
-            logger.warning("Tool registry health check failed: %s", exc)
+            logger.warning(
+                "Tool registry health check failed: %s",
+                exc,
+            )
 
         result["available"] = bool(
             result["ollama"]
@@ -360,12 +361,31 @@ def build_runtime() -> AgentRuntime:
 
     tool_registry = ToolRegistry()
 
-    # The registry is intentionally empty until concrete,
-    # security-reviewed tools are registered.
+    # Register Windows Event Logs tool.
+    tool_registry.register(
+        ReadWindowsEventLogsTool()
+    )
 
+    logger.info(
+        "Registered tools: %s",
+        tool_registry.list_names(),
+    )
+
+    # Tool definitions
     tool_adapter = ToolDefinitionAdapter(tool_registry)
 
+    # Tool executor automatically initializes RBAC policies
+    # based on each registered tool's required_roles.
     tool_executor = ToolExecutor(tool_registry)
+
+    logger.info(
+        "Tool permission policies: %s",
+        tool_executor.permission_manager.list_policies(),
+    )
+
+    tool_bridge = ToolExecutionBridge(tool_executor)
+
+    result_handler = ToolResultHandler()
 
     tool_bridge = ToolExecutionBridge(tool_executor)
 

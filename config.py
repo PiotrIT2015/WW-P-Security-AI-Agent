@@ -114,7 +114,7 @@ class Settings(BaseSettings):
 
     OLLAMA_URL: str = "http://localhost:11434"
 
-    OLLAMA_MODEL: str = "phi3:latest"
+    OLLAMA_MODEL: str = "qwen2.5:3b"
 
     # -------------------------------------------------------------------------
     # FAISS

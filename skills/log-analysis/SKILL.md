@@ -1,8 +1,6 @@
 ---
 name: log-analysis
-description: >
-  Analyzes security logs, identifies suspicious events
-  and detects potential security incidents.
+description: Analyzes security logs, identifies suspicious events and detects potential security incidents.
 ---
 
 # Log Analysis Skill

@@ -1663,7 +1663,7 @@ def configure_ollama_llm(
         setting("OLLAMA_BASE_URL", "http://localhost:11434")
     ).rstrip("/")
     model = str(
-        setting("OLLAMA_MODEL", "phi3:latest")
+        setting("OLLAMA_MODEL", "qwen2.5:3b")
     ).strip()
     try:
         temperature = float(
