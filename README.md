@@ -513,6 +513,12 @@ A dedicated graphical user interface is planned as a separate development stage.
 
 The current documented implementation focuses on the application runtime, agent architecture, and underlying security components.
 
+Prompt[example]
+
+```
+Przeanalizuj logi Windows i znajdź podejrzane próby logowania.
+```
+
 ## 11. Testing
 
 The project uses pytest for automated testing.
