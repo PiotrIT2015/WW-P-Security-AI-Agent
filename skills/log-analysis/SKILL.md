@@ -1,9 +1,30 @@
 ---
 name: log-analysis
-description: Analyze system and security logs.
+description: >
+  Analyzes security logs, identifies suspicious events
+  and detects potential security incidents.
 ---
 
-# Log Analysis
+# Log Analysis Skill
 
-Analyze system logs and identify suspicious
-events, anomalies and potential security incidents.
+## Purpose
+
+Analyze system and application logs.
+
+## Instructions
+
+1. Identify the log source.
+2. Extract relevant timestamps.
+3. Identify suspicious events.
+4. Look for repeated authentication failures.
+5. Identify unusual network activity.
+6. Summarize potential threats.
+
+## Output
+
+Provide:
+
+- Summary
+- Suspicious events
+- Potential threats
+- Recommended actions
